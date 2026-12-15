@@ -1,0 +1,79 @@
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+config.local.php
+secrets/
+*.pem
+*.key
+
+# PHP
+/vendor/
+/.phpunit.cache/
+.phpunit.result.cache
+composer.phar
+
+# Java / Maven
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Machine Learning
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+models/
+checkpoints/
+
+# Datasets and Generated Files
+data/raw/
+data/processed/
+uploads/*
+!uploads/.gitkeep
+logs/
+*.log
+*.csv
+
+# Database
+*.sql~
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
