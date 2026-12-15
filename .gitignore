@@ -1,79 +1,23 @@
-# Operating System
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# IDEs and Editors
-.vscode/
-.idea/
-*.iml
-*.suo
-*.user
-
-# Environment and Secrets
-.env
-.env.*
-!.env.example
-config.local.php
-secrets/
-*.pem
-*.key
-
-# PHP
-/vendor/
-/.phpunit.cache/
-.phpunit.result.cache
-composer.phar
-
-# Java / Maven
-target/
-build/
-out/
-*.class
-*.jar
-*.war
-*.ear
-
 # Python
+ai/.venv/
 __pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-ENV/
-.pytest_cache/
-.mypy_cache/
+*.pyc
 .ipynb_checkpoints/
 
-# Machine Learning
-*.pkl
-*.joblib
-*.h5
-*.pt
-*.pth
-*.onnx
-models/
-checkpoints/
+# Java / IntelliJ
+desk/target/
+.idea/
+*.iml
 
-# Datasets and Generated Files
-data/raw/
-data/processed/
-uploads/*
-!uploads/.gitkeep
-logs/
-*.log
-*.csv
+# files the website writes while running
+web/storage/logs/*.log
+web/storage/uploads/*
+!web/storage/uploads/.gitkeep
 
-# Database
-*.sql~
-*.sqlite
-*.sqlite3
-*.db
+# AI feedback exports (they contain real messages)
+ai/data/feedback_export.csv
+ai/data/processed/feedback.csv
 
-# Temporary Files
-*.tmp
-*.temp
-*.bak
-*.swp
-*.swo
+# operating system
+.DS_Store
+Thumbs.db
