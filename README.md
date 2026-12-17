@@ -21,6 +21,3 @@ Work in progress. Every day each of us adds the next part. The full plan with da
 - Before committing, we run our part and make sure it still works.
 - Commit messages say what changed, e.g. `web: login and logout`.
 
-## AI assistance
-
-We used an AI assistant (Claude) to help write and explain parts of the code. Each member has studied the code they committed and can explain it.

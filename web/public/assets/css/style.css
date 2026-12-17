@@ -1,0 +1,132 @@
+/* Sahayog - one stylesheet for the whole site. Mobile first. */
+
+:root {
+    --ink: #1c1c1c;
+    --muted: #6b6b6b;
+    --line: #e4e4e1;
+    --soft: #f6f6f4;
+    --bg: #ffffff;
+    --focus: #2f5bd3;
+    --critical: #b4231b;
+    --high: #c25a0a;
+    --medium: #8a6d00;
+    --low: #5f6368;
+    --good: #1f7a45;
+    --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+main.container { padding-top: 28px; padding-bottom: 56px; min-height: 70vh; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; font-weight: 600; }
+h1 { font-size: 24px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin-top: 32px; }
+h3 { font-size: 15px; }
+p { margin: 0 0 12px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--focus); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.inline { display: inline; }
+.right { text-align: right; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 12px; top: 12px; background: #fff; padding: 6px 10px; z-index: 2000; }
+
+/* header */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 56px; padding-top: 8px; padding-bottom: 8px; }
+.brand { font-weight: 700; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-left: auto; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--muted); padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-user { color: var(--ink); padding-left: 12px; border-left: 1px solid var(--line); }
+.nav .nav-login { color: var(--ink); }
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 0; }
+
+/* page heading row */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.page-head h1 { margin: 0; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+
+/* flash messages */
+.flash { padding: 10px 14px; border: 1px solid var(--line); border-left-width: 3px; border-radius: var(--radius); margin-bottom: 16px; background: var(--soft); }
+.flash-success { border-left-color: var(--good); }
+.flash-error { border-left-color: var(--critical); }
+
+/* buttons */
+.button, button {
+    font: inherit; font-size: 14px; cursor: pointer;
+    display: inline-block; padding: 8px 14px; border-radius: var(--radius);
+    border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none;
+    transition: background-color .15s, color .15s, border-color .15s;
+}
+.button:hover, button:hover { background: #3a3a3a; color: #fff; }
+.button.secondary, button.secondary { background: #fff; color: var(--ink); border-color: #cfcfcb; }
+.button.secondary:hover, button.secondary:hover { border-color: var(--ink); }
+button.danger { background: #fff; color: var(--critical); border-color: #e5b9b5; }
+button.danger:hover { background: var(--critical); color: #fff; }
+.link-button { background: none; border: 0; padding: 0; color: var(--muted); font-size: 14px; }
+.link-button:hover { background: none; color: var(--ink); text-decoration: underline; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* forms */
+label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=search],
+input[type=date], input[type=file], select, textarea {
+    width: 100%; font: inherit; font-size: 14px; color: var(--ink);
+    padding: 8px 10px; border: 1px solid #cfcfcb; border-radius: var(--radius); background: #fff;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(28, 28, 28, .08); }
+textarea { resize: vertical; min-height: 120px; }
+.field { margin-bottom: 16px; }
+.form-narrow { max-width: 420px; }
+.form-medium { max-width: 640px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.checks label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.row { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+
+/* home */
+.intro { max-width: 640px; padding: 24px 0 0; }
+.intro h1 { font-size: 28px; }
+.intro p { font-size: 16px; color: #444; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.steps li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 28px 1fr; }
+.steps li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps.zones li { grid-template-columns: 90px 1fr; }
+
+/* tablet and up */
+@media (min-width: 720px) {
+    .row { grid-template-columns: 1fr 1fr; }
+    .filters { grid-template-columns: 2fr repeat(4, 1fr) auto; }
+    .filters input[type=search] { grid-column: auto; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat { border-bottom: 0; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .detail-grid { grid-template-columns: minmax(0, 1fr) 340px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grow { flex: 1; width: auto; min-width: 0; }
