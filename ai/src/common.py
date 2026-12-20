@@ -56,6 +56,12 @@ TEST_EVENTS = [
     "2011_joplin_tornado-a121571",
 ]
 
+# Some training rows labelled "request" are really news ("UNHCR is supplying...").
+# A real request almost always has one of these words, so request rows without any are dropped.
+ASK_WORDS = re.compile(r"\b(need|needs|needed|needing|please|pls|plz|help|send|require|required|"
+                       r"requesting|request|want|urgent|urgently|lack|lacking|short of|running out|"
+                       r"no food|no water|hungry|starving|asking)\b")
+
 def clean_text(text):
     """Same steps as Classifier::clean() in PHP. If you change one, change both."""
     text = str(text).lower()

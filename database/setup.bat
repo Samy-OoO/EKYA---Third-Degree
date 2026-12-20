@@ -5,6 +5,7 @@ cd /d "%~dp0"
 set MYSQL=C:\xampp\mysql\bin\mysql.exe
 
 "%MYSQL%" -u root < schema.sql || goto :error
+"%MYSQL%" -u root sahayog < seed_places.sql || goto :error
 "%MYSQL%" -u root < seed_demo.sql || goto :error
 echo.
 echo Database ready. Demo password for every account: Sahayog@123
