@@ -44,4 +44,24 @@ class Auth
         $user = self::user();
         return $user && in_array($user['role'], $roles);
     }
+
+    // people who work on incidents (not plain reporters)
+    public static function isResponder()
+    {
+        return self::is('coordinator', 'operator', 'admin', 'volunteer');
+    }
+
+    public static function requireRole($roles)
+    {
+        if (!self::check()) {
+            flash('error', 'Please log in first.');
+            $_SESSION['after_login'] = $_SERVER['REQUEST_URI'];
+            redirect('/login');
+        }
+        if ($roles !== ['*'] && !self::is(...$roles)) {
+            http_response_code(403);
+            require APP_DIR . '/views/errors/403.php';
+            exit;
+        }
+    }
 }

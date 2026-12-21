@@ -4,6 +4,7 @@
     <p class="muted">For volunteers, coordinators and people who have reported before.</p>
 
     <form method="post" action="<?= url('/login') ?>">
+        <?= Csrf::field() ?>
         <div class="field">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="<?= e(old('email')) ?>" required autocomplete="email">
