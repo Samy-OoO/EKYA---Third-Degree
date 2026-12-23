@@ -21,6 +21,12 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>9.1.0</version>
         </dependency>
+        <!-- checks passwords hashed by PHP password_hash() -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
         <!-- clean, flat look for Swing -->
         <dependency>
             <groupId>com.formdev</groupId>
