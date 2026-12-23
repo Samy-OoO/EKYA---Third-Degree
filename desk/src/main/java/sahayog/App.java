@@ -2,10 +2,12 @@ package sahayog;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import sahayog.ui.LoginFrame;
+import sahayog.ui.LoginFrame;
 import sahayog.ui.Ui;
 
 import javax.swing.SwingUtilities;
 
+/** Starts the Sahayog Admin Desk. */
 /** Starts the Sahayog Admin Desk. */
 public class App {
     public static void main(String[] args) {
