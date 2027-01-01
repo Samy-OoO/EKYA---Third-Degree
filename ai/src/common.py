@@ -62,6 +62,22 @@ ASK_WORDS = re.compile(r"\b(need|needs|needed|needing|please|pls|plz|help|send|r
                        r"requesting|request|want|urgent|urgently|lack|lacking|short of|running out|"
                        r"no food|no water|hungry|starving|asking)\b")
 
+# The request rule used after the model (same rule in PHP: TextRules::isClearRequest).
+# The tweets taught the model that "rescue" means a rescue that already happened,
+# so "please send rescue team" can come out as help_offered. This rule fixes that.
+ASK_PHRASE = re.compile(r"\b(please send|pls send|send (a |an |the )?(rescue|ambulance|doctor|boat|boats|helicopter)|"
+                        r"we need|i need|we urgently need|need (a |an )?(rescue|ambulance|doctor)|rescue us|evacuate us)\b")
+NEED_WORD = re.compile(r"\b(rescue|ambulance|doctor|medicine|medical|first aid|food|water|rice|tent|tents|tarpaulin|"
+                       r"blanket|blankets|shelter|boat|boats|helicopter|evacuate|blood|insulin|help|trapped|stuck|stranded)\b")
+OFFER_WORD = re.compile(r"\b(offering|offer|we can|i can|available|ready to|donate|donated|donation|free|"
+                        r"volunteers welcome|distributed|delivering|deployed|reached|arrived|rescued|anyone who)\b")
+
+
+def is_clear_request(cleaned):
+    """True if the message clearly asks for help: an asking phrase + a need, and it is not an offer."""
+    return bool(ASK_PHRASE.search(cleaned) and NEED_WORD.search(cleaned) and not OFFER_WORD.search(cleaned))
+
+
 def clean_text(text):
     """Same steps as Classifier::clean() in PHP. If you change one, change both."""
     text = str(text).lower()
