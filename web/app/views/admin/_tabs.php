@@ -1,6 +1,5 @@
 <?php
-// admin sub-menu: more sections are added as they are built
-$tabs = ['/admin' => 'Users'];
+$tabs = ['/admin' => 'Users', '/admin/organisations' => 'Organisations'];
 ?>
 <h1>Admin</h1>
 <nav class="tabs" aria-label="Admin sections">

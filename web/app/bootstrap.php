@@ -51,7 +51,7 @@ session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/',
     'httponly' => true,              // JavaScript cannot read the cookie
-    'secure' => $config['secure_cookies'],
+    'secure' => $config['secure_cookies'] ?? false,
     'samesite' => 'Lax',
 ]);
 session_name('sahayog_session');

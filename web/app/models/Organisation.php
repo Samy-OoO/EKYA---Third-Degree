@@ -8,4 +8,14 @@ class Organisation
              FROM organisations o ORDER BY o.name'
         );
     }
+
+    public static function create($name, $type, $contact)
+    {
+        Database::query('INSERT INTO organisations (name, type, contact) VALUES (?, ?, ?)', [$name, $type, $contact]);
+    }
+
+    public static function setVerified($id, $verified)
+    {
+        Database::query('UPDATE organisations SET verified = ? WHERE id = ?', [$verified ? 1 : 0, $id]);
+    }
 }

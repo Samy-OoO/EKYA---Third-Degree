@@ -1,10 +1,19 @@
 <?php
-// menu links depend on who is logged in (more links are added as the pages are built)
+// menu links depend on who is logged in
 $links = [];
 $role = $user['role'] ?? null;
 
-if ($role === 'admin') {
-    $links['/admin'] = 'Admin';
+if ($role === null) {
+    $links = ['/track' => 'Track'];
+} elseif ($role === 'reporter') {
+    $links = [];
+} elseif ($role === 'volunteer') {
+    $links = [];
+} else {
+    $links = [];
+    if ($role === 'admin') {
+        $links['/admin'] = 'Admin';
+    }
 }
 $current = request_path();
 ?>
